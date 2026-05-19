@@ -22,160 +22,178 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header
-      style={{
-        position: "fixed",
-        inset: "0 0 auto 0",
-        zIndex: 100,
-        transition: "background 0.35s ease, box-shadow 0.35s ease",
-        background: scrolled ? "rgba(10,10,10,0.92)" : "transparent",
-        backdropFilter: scrolled ? "blur(14px)" : "none",
-        boxShadow: scrolled ? "0 1px 0 rgba(255,255,255,0.07)" : "none",
-      }}
-    >
-      <div
+    <>
+      <header
         style={{
-          maxWidth: "1280px",
-          margin: "0 auto",
-          padding: "0 2rem",
-          height: "72px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
+          position: "fixed",
+          inset: "0 0 auto 0",
+          zIndex: 100,
+          transition: "background 0.35s ease, box-shadow 0.35s ease",
+          background: scrolled ? "rgba(10,10,10,0.92)" : "transparent",
+          backdropFilter: scrolled ? "blur(14px)" : "none",
+          boxShadow: scrolled ? "0 1px 0 rgba(255,255,255,0.07)" : "none",
         }}
       >
-        {/* Logo */}
-        <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "10px" }}>
-          <div
-            style={{
-              width: "38px",
-              height: "38px",
-              borderRadius: "11px",
-              background: "var(--hp-gradient)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontWeight: 900,
-              color: "#0A0A0A",
-              fontSize: "17px",
-              flexShrink: 0,
-            }}
-          >
-            H
-          </div>
-          <span
-            style={{
-              fontFamily: "var(--font-heading)",
-              fontWeight: 700,
-              fontSize: "20px",
-              color: "var(--hp-text-white)",
-              letterSpacing: "-0.3px",
-            }}
-          >
-            HealthPath
-          </span>
-        </Link>
-
-        {/* Desktop Nav */}
-        <nav style={{ display: "flex", gap: "2rem", alignItems: "center" }} className="hidden md:flex">
-          {LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              style={{
-                textDecoration: "none",
-                color: "rgba(255,255,255,0.80)",
-                fontSize: "14px",
-                fontWeight: 500,
-                transition: "color 0.2s",
-              }}
-              onMouseEnter={(e) => (e.currentTarget.style.color = "var(--hp-primary)")}
-              onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.80)")}
-            >
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-
-        {/* CTA */}
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <button
-            style={{
-              background: "var(--hp-gradient)",
-              border: "none",
-              borderRadius: "var(--hp-radius-pill)",
-              padding: "10px 22px",
-              color: "var(--hp-text-dark)",
-              fontWeight: 700,
-              fontSize: "14px",
-              cursor: "pointer",
-              whiteSpace: "nowrap",
-            }}
-          >
-            Tải ứng dụng
-          </button>
-
-          {/* Hamburger */}
-          <button
-            className="flex md:hidden"
-            onClick={() => setMobileOpen((v) => !v)}
-            style={{
-              background: "none",
-              border: "none",
-              cursor: "pointer",
-              display: "flex",
-              flexDirection: "column",
-              gap: "5px",
-              padding: "4px",
-            }}
-            aria-label="Toggle menu"
-          >
-            {[0, 1, 2].map((i) => (
-              <span
-                key={i}
-                style={{
-                  display: "block",
-                  width: "22px",
-                  height: "2px",
-                  background: "var(--hp-text-white)",
-                  borderRadius: "2px",
-                  transition: "opacity 0.2s",
-                  opacity: mobileOpen && i === 1 ? 0 : 1,
-                }}
-              />
-            ))}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      {mobileOpen && (
         <div
           style={{
-            background: "rgba(10,10,10,0.97)",
-            padding: "1rem 2rem 1.5rem",
+            maxWidth: "1280px",
+            margin: "0 auto",
+            padding: "0 2rem",
+            height: "72px",
             display: "flex",
-            flexDirection: "column",
-            gap: "1rem",
+            alignItems: "center",
+            justifyContent: "space-between",
           }}
         >
-          {LINKS.map((l) => (
-            <Link
-              key={l.href}
-              href={l.href}
-              onClick={() => setMobileOpen(false)}
+          {/* Logo */}
+          <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "10px" }}>
+            <div
               style={{
-                color: "rgba(255,255,255,0.85)",
-                textDecoration: "none",
-                fontSize: "15px",
-                fontWeight: 500,
+                width: "38px",
+                height: "38px",
+                borderRadius: "11px",
+                background: "var(--hp-gradient)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontWeight: 900,
+                color: "#0A0A0A",
+                fontSize: "17px",
+                flexShrink: 0,
               }}
             >
-              {l.label}
-            </Link>
-          ))}
+              H
+            </div>
+            <span
+              style={{
+                fontFamily: "var(--font-heading)",
+                fontWeight: 700,
+                fontSize: "20px",
+                color: "var(--hp-text-white)",
+                letterSpacing: "-0.3px",
+              }}
+            >
+              HealthPath
+            </span>
+          </Link>
+
+          {/* Desktop Nav */}
+          <nav className="hp-nav-desktop" style={{ gap: "2rem", alignItems: "center" }}>
+            {LINKS.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                style={{
+                  textDecoration: "none",
+                  color: "rgba(255,255,255,0.80)",
+                  fontSize: "14px",
+                  fontWeight: 500,
+                  transition: "color 0.2s",
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "var(--hp-primary)")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "rgba(255,255,255,0.80)")}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+
+          {/* CTA */}
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <button
+              style={{
+                background: "var(--hp-gradient)",
+                border: "none",
+                borderRadius: "var(--hp-radius-pill)",
+                padding: "10px 22px",
+                color: "var(--hp-text-dark)",
+                fontWeight: 700,
+                fontSize: "14px",
+                cursor: "pointer",
+                whiteSpace: "nowrap",
+              }}
+            >
+              Tải ứng dụng
+            </button>
+
+            {/* Hamburger */}
+            <button
+              className="hp-hamburger"
+              onClick={() => setMobileOpen((v) => !v)}
+              style={{
+                background: "none",
+                border: "none",
+                cursor: "pointer",
+                flexDirection: "column",
+                gap: "5px",
+                padding: "4px",
+              }}
+              aria-label="Toggle menu"
+            >
+              {[0, 1, 2].map((i) => (
+                <span
+                  key={i}
+                  style={{
+                    display: "block",
+                    width: "22px",
+                    height: "2px",
+                    background: "var(--hp-text-white)",
+                    borderRadius: "2px",
+                    transition: "opacity 0.2s",
+                    opacity: mobileOpen && i === 1 ? 0 : 1,
+                  }}
+                />
+              ))}
+            </button>
+          </div>
         </div>
-      )}
-    </header>
+
+        {/* Mobile Menu */}
+        {mobileOpen && (
+          <div
+            style={{
+              background: "rgba(10,10,10,0.97)",
+              padding: "1rem 2rem 1.5rem",
+              display: "flex",
+              flexDirection: "column",
+              gap: "1rem",
+            }}
+          >
+            {LINKS.map((l) => (
+              <Link
+                key={l.href}
+                href={l.href}
+                onClick={() => setMobileOpen(false)}
+                style={{
+                  color: "rgba(255,255,255,0.85)",
+                  textDecoration: "none",
+                  fontSize: "15px",
+                  fontWeight: 500,
+                }}
+              >
+                {l.label}
+              </Link>
+            ))}
+          </div>
+        )}
+      </header>
+
+      <style>{`
+        .hp-nav-desktop {
+          display: none;
+        }
+        .hp-hamburger {
+          display: flex;
+        }
+        @media (min-width: 768px) {
+          .hp-nav-desktop {
+            display: flex;
+          }
+          .hp-hamburger {
+            display: none;
+          }
+        }
+      `}</style>
+    </>
   );
 }
