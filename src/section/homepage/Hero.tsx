@@ -189,6 +189,7 @@ export default function Hero() {
         padding: "120px 2rem 80px",
         position: "relative",
         overflow: "hidden",
+        maxWidth: "100vw",
       }}
     >
       {/* Background blobs */}
@@ -302,7 +303,7 @@ export default function Hero() {
         </div>
 
         {/* Right: Phone mockup */}
-        <div style={{ flex: "0 0 auto", display: "flex", justifyContent: "center", paddingRight: "80px" }}>
+        <div style={{ flex: "0 0 auto", display: "flex", justifyContent: "center" }}>
           <PhoneMockup />
         </div>
       </div>

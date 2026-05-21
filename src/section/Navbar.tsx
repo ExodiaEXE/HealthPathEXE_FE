@@ -26,7 +26,10 @@ export default function Navbar() {
       <header
         style={{
           position: "fixed",
-          inset: "0 0 auto 0",
+          top: 0,
+          left: 0,
+          right: 0,
+          width: "100%",
           zIndex: 100,
           transition: "background 0.35s ease, box-shadow 0.35s ease",
           background: scrolled ? "rgba(10,10,10,0.92)" : "transparent",
@@ -35,6 +38,7 @@ export default function Navbar() {
         }}
       >
         <div
+          className="hp-navbar-inner"
           style={{
             maxWidth: "1280px",
             margin: "0 auto",
@@ -191,6 +195,11 @@ export default function Navbar() {
           }
           .hp-hamburger {
             display: none;
+          }
+        }
+        @media (max-width: 480px) {
+          .hp-navbar-inner {
+            padding: 0 1rem !important;
           }
         }
       `}</style>
