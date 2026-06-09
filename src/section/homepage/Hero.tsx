@@ -1,5 +1,7 @@
 "use client";
 // Pure-CSS phone mockup + floating stat cards — no external images needed
+import Link from "next/link";
+import { GooglePlayIcon, AppStoreIcon } from "@/components/icons";
 
 function PhoneMockup() {
   return (
@@ -267,11 +269,24 @@ export default function Hero() {
           {/* App Store Buttons */}
           <div style={{ display: "flex", gap: "14px", flexWrap: "wrap" }}>
             {[
-              { icon: "🍎", label: "App Store", sub: "Download on the" },
-              { icon: "▶", label: "Google Play", sub: "Get it on" },
+              // {
+              //   icon: <AppStoreIcon size={26} style={{ color: "#fff" }} />,
+              //   label: "App Store",
+              //   sub: "Download on the",
+              //   href: "#",
+              // },
+              {
+                icon: <GooglePlayIcon size={26} />,
+                label: "Google Play",
+                sub: "Get it on",
+                href: "https://play.google.com/store/apps/details?id=com.healthpath.app",
+              },
             ].map((btn) => (
-              <button
+              <Link
+                href={btn.href}
                 key={btn.label}
+                target={btn.href.startsWith("http") ? "_blank" : undefined}
+                rel={btn.href.startsWith("http") ? "noopener noreferrer" : undefined}
                 style={{
                   display: "flex",
                   alignItems: "center",
@@ -282,6 +297,7 @@ export default function Hero() {
                   padding: "12px 22px",
                   cursor: "pointer",
                   transition: "background 0.2s, transform 0.2s",
+                  textDecoration: "none",
                 }}
                 onMouseEnter={(e) => {
                   e.currentTarget.style.background = "rgba(255,255,255,0.15)";
@@ -292,12 +308,12 @@ export default function Hero() {
                   e.currentTarget.style.transform = "translateY(0)";
                 }}
               >
-                <span style={{ fontSize: "26px" }}>{btn.icon}</span>
+                {btn.icon}
                 <div style={{ textAlign: "left" }}>
                   <div style={{ color: "rgba(255,255,255,0.60)", fontSize: "10px" }}>{btn.sub}</div>
                   <div style={{ color: "#fff", fontWeight: 700, fontSize: "16px" }}>{btn.label}</div>
                 </div>
-              </button>
+              </Link>
             ))}
           </div>
         </div>

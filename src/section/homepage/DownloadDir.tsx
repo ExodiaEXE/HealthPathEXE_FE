@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+import { GooglePlayIcon } from "@/components/icons";
+
 export default function DownloadDir() {
     return (
         <div style={{
@@ -25,15 +28,16 @@ export default function DownloadDir() {
                 </p>
                 <div style={{ display: "flex", gap: "14px", justifyContent: "center", flexWrap: "wrap" }}>
                     <button style={{
-                        background: "var(--hp-gradient)", border: "none",
-                        borderRadius: "var(--hp-radius-pill)", padding: "14px 32px",
-                        color: "var(--hp-text-dark)", fontWeight: 800, fontSize: "16px", cursor: "pointer",
-                    }}>🍎 App Store</button>
-                    <button style={{
                         background: "rgba(255,255,255,0.10)", border: "1.5px solid rgba(255,255,255,0.20)",
                         borderRadius: "var(--hp-radius-pill)", padding: "14px 32px",
                         color: "var(--hp-text-white)", fontWeight: 800, fontSize: "16px", cursor: "pointer",
-                    }}>▶ Google Play</button>
+                        display: "flex", alignItems: "center", justifyContent: "center",
+                    }}>
+                        <Link href="https://play.google.com/store/apps/details?id=com.healthpath.app" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "8px", color: "inherit", textDecoration: "none" }}>
+                            <GooglePlayIcon size={24} />
+                            Google Play
+                        </Link>
+                    </button>
                 </div>
             </div>
         </div>

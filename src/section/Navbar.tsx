@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { GooglePlayIcon } from "@/components/icons";
 
 const LINKS = [
   { label: "Trang chủ", href: "/" },
@@ -117,7 +118,10 @@ export default function Navbar() {
                 whiteSpace: "nowrap",
               }}
             >
-              Tải ứng dụng
+              <Link href="https://play.google.com/store/apps/details?id=com.healthpath.app" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "8px", color: "inherit", textDecoration: "none" }}>
+                <GooglePlayIcon size={24} />
+                Tải ứng dụng
+              </Link>
             </button>
 
             {/* Hamburger */}
