@@ -31,9 +31,9 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${jakartaSans.variable} ${playfair.variable} w-full h-full antialiased`}
+      className={`${jakartaSans.variable} ${playfair.variable} w-full h-full antialiased overflow-x-hidden max-w-full`}
     >
-      <body className="min-h-full w-full flex flex-col bg-white">
+      <body className="min-h-full w-full flex flex-col bg-white overflow-x-hidden">
         <Navbar />
         {children}
         <Footer />
