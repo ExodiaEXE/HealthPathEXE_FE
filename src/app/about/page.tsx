@@ -74,7 +74,7 @@ export default function About() {
       </section>
 
       {/* Stats */}
-      <section style={{ background: "var(--hp-bg-dark)", padding: "60px 2rem" }}>
+      {/* <section style={{ background: "var(--hp-bg-dark)", padding: "60px 2rem" }}>
         <div style={{
           maxWidth: "1100px", margin: "0 auto",
           display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))", gap: "32px",
@@ -97,7 +97,7 @@ export default function About() {
             </div>
           ))}
         </div>
-      </section>
+      </section> */}
 
       {/* Mission */}
       <section style={{ padding: "96px 2rem", background: "var(--hp-bg-light)" }}>
@@ -160,7 +160,7 @@ export default function About() {
       </section>
 
       {/* Timeline */}
-      <section style={{ padding: "96px 2rem", background: "var(--hp-bg-dark)" }}>
+      {/* <section style={{ padding: "96px 2rem", background: "var(--hp-bg-dark)" }}>
         <div style={{ maxWidth: "800px", margin: "0 auto" }}>
           <div style={{ textAlign: "center", marginBottom: "60px" }}>
             <h2 style={{
@@ -181,7 +181,7 @@ export default function About() {
                 paddingRight: i % 2 === 0 ? "calc(50% + 36px)" : 0,
                 marginBottom: "48px", position: "relative",
               }}>
-                {/* Dot */}
+                //{ Dot }
                 <div style={{
                   position: "absolute", left: "50%", top: "20px",
                   width: "14px", height: "14px", borderRadius: "50%",
@@ -205,7 +205,7 @@ export default function About() {
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* Team */}
       <section style={{ padding: "96px 2rem", background: "var(--hp-bg-light)" }}>

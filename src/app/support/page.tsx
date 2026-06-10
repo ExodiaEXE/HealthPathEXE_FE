@@ -21,7 +21,7 @@ const FAQS = [
   },
   {
     q: "HealthPath có kết nối với thiết bị đeo tay không?",
-    a: "Có! HealthPath kết nối với Apple Health, Google Fit, Fitbit, Garmin và nhiều thiết bị khác để đồng bộ dữ liệu tự động.",
+    a: "Hiện tại HealthPath chưa có chức năng kết nối với thiết bị đeo tay. Tính năng này sẽ sớm có trong các bản cập nhật tới.",
   },
   {
     q: "Tôi có thể dùng HealthPath nếu có bệnh mãn tính không?",
@@ -30,30 +30,30 @@ const FAQS = [
 ];
 
 const CONTACT_OPTIONS = [
-  {
-    emoji: "💬",
-    title: "Chat trực tiếp",
-    desc: "Phản hồi trong vòng 5 phút",
-    action: "Bắt đầu chat",
-    accent: "var(--hp-primary)",
-    available: "Thứ 2–6 · 8:00–22:00",
-  },
+  // {
+  //   emoji: "💬",
+  //   title: "Chat trực tiếp",
+  //   desc: "Phản hồi trong vòng 5 phút",
+  //   action: "Bắt đầu chat",
+  //   accent: "var(--hp-primary)",
+  //   available: "Thứ 2–6 · 8:00–22:00",
+  // },
   {
     emoji: "📧",
     title: "Email",
-    desc: "support@healthpath.vn",
+    desc: "conduongsuckhoe2026@gmail.com",
     action: "Gửi email",
     accent: "var(--hp-accent)",
     available: "Phản hồi trong 24 giờ",
   },
-  {
-    emoji: "📞",
-    title: "Hotline",
-    desc: "1800 xxxx (miễn phí)",
-    action: "Gọi ngay",
-    accent: "#8B5CF6",
-    available: "Thứ 2–6 · 8:00–18:00",
-  },
+  // {
+  //   emoji: "📞",
+  //   title: "Hotline",
+  //   desc: "1800 xxxx (miễn phí)",
+  //   action: "Gọi ngay",
+  //   accent: "#8B5CF6",
+  //   available: "Thứ 2–6 · 8:00–18:00",
+  // },
 ];
 
 export default function Support() {
