@@ -1,10 +1,10 @@
 "use client";
 
 const SOCIALS = [
-  { label: "Facebook", icon: "f", href: "#" },
-  { label: "YouTube", icon: "▶", href: "#" },
-  { label: "TikTok", icon: "♪", href: "#" },
-  { label: "Zalo", icon: "Z", href: "#" },
+  { label: "Facebook", icon: "f", href: "https://www.facebook.com/profile.php?id=61590243824278" },
+  // { label: "YouTube", icon: "▶", href: "#" },
+  { label: "TikTok", icon: "♪", href: "https://www.tiktok.com/@conduongsuckhoe20" },
+  // { label: "Zalo", icon: "Z", href: "#" },
 ];
 
 const COLS = [
@@ -12,7 +12,7 @@ const COLS = [
     title: "Sản phẩm",
     links: [
       { label: "Tính năng", href: "/#features" },
-      { label: "Bảng giá", href: "/#pricing" },
+      // { label: "Bảng giá", href: "/#pricing" },
       { label: "Tải ứng dụng", href: "/#download" },
       { label: "Cập nhật mới", href: "/blog" },
     ],
@@ -22,7 +22,7 @@ const COLS = [
     links: [
       { label: "Giới thiệu", href: "/about" },
       { label: "Blog", href: "/blog" },
-      { label: "Tuyển dụng", href: "/#careers" },
+      // { label: "Tuyển dụng", href: "/#careers" },
       { label: "Liên hệ", href: "/support" },
     ],
   },
@@ -30,7 +30,7 @@ const COLS = [
     title: "Hỗ trợ",
     links: [
       { label: "Trung tâm trợ giúp", href: "/support" },
-      { label: "Cộng đồng", href: "/#community" },
+      // { label: "Cộng đồng", href: "/#community" },
       { label: "Chính sách bảo mật", href: "/privacy-policy" },
       { label: "Điều khoản sử dụng", href: "/terms-of-use" },
     ],

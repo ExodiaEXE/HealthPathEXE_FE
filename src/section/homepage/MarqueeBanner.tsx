@@ -1,11 +1,11 @@
 const ITEMS = [
   { text: "Bắt đầu hành trình", bg: "var(--hp-primary)", color: "#0A0A0A" },
-  { text: "Sức khỏe là ưu tiên", bg: "var(--hp-secondary)", color: "#0A0A0A" },
-  { text: "Cá nhân hóa với AI", bg: "var(--hp-accent)", color: "#0A0A0A" },
-  { text: "Theo dõi dinh dưỡng", bg: "var(--hp-primary)", color: "#0A0A0A" },
-  { text: "Tự chủ để tự do", bg: "var(--hp-secondary)", color: "#0A0A0A" },
-  { text: "Đạt mục tiêu ngay hôm nay", bg: "var(--hp-accent)", color: "#0A0A0A" },
-  { text: "Khỏe mạnh – Hạnh phúc", bg: "var(--hp-primary)", color: "#0A0A0A" },
+  { text: "Thư giãn mỗi ngày", bg: "var(--hp-secondary)", color: "#0A0A0A" },
+  { text: "Hít thở – Buông bỏ", bg: "var(--hp-accent)", color: "#0A0A0A" },
+  { text: "Âm nhạc chữa lành", bg: "var(--hp-primary)", color: "#0A0A0A" },
+  { text: "Tâm an – Trí sáng", bg: "var(--hp-secondary)", color: "#0A0A0A" },
+  { text: "Bạn đồng hành luôn bên", bg: "var(--hp-accent)", color: "#0A0A0A" },
+  { text: "Sức khỏe tinh thần", bg: "var(--hp-primary)", color: "#0A0A0A" },
   { text: "HealthPath cùng bạn", bg: "var(--hp-secondary)", color: "#0A0A0A" },
 ];
 
