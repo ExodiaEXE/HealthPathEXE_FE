@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { GooglePlayIcon } from "@/components/icons";
+import Image from "next/image";
 
 const LINKS = [
   { label: "Trang chủ", href: "/" },
@@ -52,23 +53,13 @@ export default function Navbar() {
         >
           {/* Logo */}
           <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center", gap: "10px" }}>
-            <div
-              style={{
-                width: "38px",
-                height: "38px",
-                borderRadius: "11px",
-                background: "var(--hp-gradient)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontWeight: 900,
-                color: "#0A0A0A",
-                fontSize: "17px",
-                flexShrink: 0,
-              }}
-            >
-              H
-            </div>
+            <Image
+              src="/image.png"
+              alt="HealthPath Logo"
+              width={38}
+              height={38}
+              style={{ borderRadius: "11px" }}
+            />
             <span
               style={{
                 fontFamily: "var(--font-heading)",

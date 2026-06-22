@@ -1,91 +1,109 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import blogApi from "@/lib/api/blogApi";
+import { Blog as BlogType, BlogCategory } from "@/schema/blog";
 
-const CATEGORIES = ["Tất cả", "Dinh dưỡng", "Luyện tập", "Sức khỏe tinh thần", "Giấc ngủ", "AI & Công nghệ"];
+// Category fallback emojis and accent colors for card visualization
+const getCategoryMeta = (categoryName: string) => {
+  const name = categoryName.toLowerCase();
+  if (name.includes("dinh dưỡng") || name.includes("ăn uống") || name.includes("nutrition")) {
+    return { emoji: "🥗", accent: "var(--hp-primary)" };
+  }
+  if (name.includes("luyện tập") || name.includes("thể thao") || name.includes("luyện") || name.includes("fitness")) {
+    return { emoji: "🏃", accent: "var(--hp-accent)" };
+  }
+  if (name.includes("tinh thần") || name.includes("stress") || name.includes("thiền") || name.includes("tâm lý")) {
+    return { emoji: "🧘", accent: "#8B5CF6" };
+  }
+  if (name.includes("giấc ngủ") || name.includes("ngủ") || name.includes("sleep")) {
+    return { emoji: "😴", accent: "#3B82F6" };
+  }
+  if (name.includes("công nghệ") || name.includes("ai") || name.includes("tech")) {
+    return { emoji: "🤖", accent: "var(--hp-primary)" };
+  }
+  return { emoji: "📝", accent: "var(--hp-primary)" };
+};
 
-const POSTS = [
-  {
-    id: 1,
-    category: "Dinh dưỡng",
-    date: "14 Tháng 5, 2026",
-    readTime: "5 phút đọc",
-    emoji: "🥗",
-    accent: "var(--hp-primary)",
-    title: "10 thực phẩm giàu protein giúp bạn no lâu và phục hồi cơ nhanh hơn",
-    desc: "Protein không chỉ dành cho người tập gym. Khám phá danh sách thực phẩm giàu protein dễ tìm tại Việt Nam giúp bạn duy trì năng lượng và kiểm soát cân nặng hiệu quả.",
-    featured: true,
-  },
-  {
-    id: 2,
-    category: "Luyện tập",
-    date: "11 Tháng 5, 2026",
-    readTime: "4 phút đọc",
-    emoji: "🏃",
-    accent: "var(--hp-accent)",
-    title: "Bài tập HIIT 20 phút hiệu quả hơn 1 giờ cardio — Đây là lý do khoa học",
-    desc: "Nghiên cứu mới nhất từ Đại học McMaster cho thấy HIIT ngắn có thể đốt cháy nhiều mỡ hơn cardio cường độ thấp kéo dài.",
-    featured: false,
-  },
-  {
-    id: 3,
-    category: "Sức khỏe tinh thần",
-    date: "8 Tháng 5, 2026",
-    readTime: "6 phút đọc",
-    emoji: "🧘",
-    accent: "#8B5CF6",
-    title: "Stress ảnh hưởng đến cân nặng như thế nào — và cách HealthPath giúp bạn",
-    desc: "Cortisol — hormone căng thẳng — là nguyên nhân ẩn khiến nhiều người không thể giảm cân dù ăn uống đúng cách.",
-    featured: false,
-  },
-  {
-    id: 4,
-    category: "Giấc ngủ",
-    date: "5 Tháng 5, 2026",
-    readTime: "4 phút đọc",
-    emoji: "😴",
-    accent: "#3B82F6",
-    title: "Ngủ đủ giấc là bí quyết giảm cân số 1 mà ít ai biết",
-    desc: "Thiếu ngủ làm tăng hormone đói ghrelin và giảm leptin, khiến bạn ăn nhiều hơn mà không biết. Cải thiện giấc ngủ ngay hôm nay.",
-    featured: false,
-  },
-  {
-    id: 5,
-    category: "AI & Công nghệ",
-    date: "2 Tháng 5, 2026",
-    readTime: "7 phút đọc",
-    emoji: "🤖",
-    accent: "var(--hp-primary)",
-    title: "Cách AI của HealthPath học hỏi từ thói quen của bạn để đưa ra gợi ý tốt hơn",
-    desc: "Tìm hiểu về mô hình học sâu đằng sau HealthPath AI Coach — từ cách thu thập dữ liệu đến cách đưa ra kế hoạch phù hợp.",
-    featured: false,
-  },
-  {
-    id: 6,
-    category: "Dinh dưỡng",
-    date: "28 Tháng 4, 2026",
-    readTime: "5 phút đọc",
-    emoji: "🍚",
-    accent: "var(--hp-accent)",
-    title: "Cơm trắng hay cơm lứt? Sự thật khoa học về tinh bột và đường huyết",
-    desc: "Nhiều người Việt ăn cơm 3 bữa/ngày. Nhưng loại cơm nào thực sự tốt hơn cho sức khỏe? Chúng tôi phân tích dựa trên chỉ số GI và GL.",
-    featured: false,
-  },
-];
+// Reading time calculator helper
+const getReadTime = (title: string, summary?: string) => {
+  const text = title + " " + (summary || "");
+  const words = text.trim().split(/\s+/).length;
+  const time = Math.max(3, Math.ceil(words / 150));
+  return `${time} phút đọc`;
+};
+
+// Date formatter helper
+const formatDate = (dateStr: string) => {
+  try {
+    const date = new Date(dateStr);
+    return `${date.getDate()} Tháng ${date.getMonth() + 1}, ${date.getFullYear()}`;
+  } catch (e) {
+    return dateStr;
+  }
+};
 
 export default function Blog() {
-  const [activeCategory, setActiveCategory] = useState("Tất cả");
+  const [categories, setCategories] = useState<BlogCategory[]>([]);
+  const [activeCategoryId, setActiveCategoryId] = useState("all");
   const [searchTerm, setSearchTerm] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
 
-  const filtered = POSTS.filter((p) => {
-    const matchCat = activeCategory === "Tất cả" || p.category === activeCategory;
-    const matchSearch = p.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      p.desc.toLowerCase().includes(searchTerm.toLowerCase());
-    return matchCat && matchSearch;
-  });
+  const [blogs, setBlogs] = useState<BlogType[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  const featured = POSTS.find((p) => p.featured);
-  const regular = filtered.filter((p) => !p.featured || activeCategory !== "Tất cả" || searchTerm);
+  // Load categories on component mount
+  useEffect(() => {
+    const loadCategories = async () => {
+      try {
+        const data = await blogApi.getCategories();
+        setCategories(data || []);
+      } catch (err) {
+        console.error("Lỗi khi tải danh mục:", err);
+      }
+    };
+    loadCategories();
+  }, []);
+
+  // Debounce search term to minimize API requests
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedSearch(searchTerm);
+    }, 400);
+
+    return () => clearTimeout(handler);
+  }, [searchTerm]);
+
+  // Load blogs whenever category or debounced search term changes
+  useEffect(() => {
+    const loadBlogs = async () => {
+      setIsLoading(true);
+      try {
+        const catId = activeCategoryId === "all" ? undefined : activeCategoryId;
+        const res = await blogApi.getBlogs(catId, debouncedSearch);
+        setBlogs(res.items || []);
+      } catch (err) {
+        console.error("Lỗi khi tải bài viết:", err);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    loadBlogs();
+  }, [activeCategoryId, debouncedSearch]);
+
+  // Combined category list: virtual "Tất cả" + loaded categories
+  const categoriesList = [{ id: "all", name: "Tất cả" }, ...categories];
+
+  // We treat the first item in the dynamic list as the featured post
+  // only when we are viewing "All" categories and no search term is typed.
+  const isDefaultView = activeCategoryId === "all" && !debouncedSearch;
+  const featured = isDefaultView && blogs.length > 0 ? blogs[0] : null;
+
+  // The remaining posts or the full list if there is no featured post
+  const regular = featured ? blogs.slice(1) : blogs;
+
+  const featuredMeta = featured ? getCategoryMeta(featured.categoryName) : null;
 
   return (
     <main style={{ background: "var(--hp-bg-page)" }}>
@@ -142,31 +160,31 @@ export default function Blog() {
       {/* Category Filter */}
       <section style={{ background: "#fff", borderBottom: "1px solid var(--hp-bg-card)", padding: "20px 2rem", position: "sticky", top: "72px", zIndex: 50 }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto", display: "flex", gap: "10px", overflowX: "auto", flexWrap: "wrap" }}>
-          {CATEGORIES.map((cat) => (
+          {categoriesList.map((cat) => (
             <button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
+              key={cat.id}
+              onClick={() => setActiveCategoryId(cat.id)}
               style={{
                 padding: "8px 20px", borderRadius: "var(--hp-radius-pill)", border: "1.5px solid",
-                borderColor: activeCategory === cat ? "var(--hp-primary)" : "rgba(0,0,0,0.12)",
-                background: activeCategory === cat ? "var(--hp-primary)" : "transparent",
-                color: activeCategory === cat ? "#fff" : "var(--hp-text-muted)",
+                borderColor: activeCategoryId === cat.id ? "var(--hp-primary)" : "rgba(0,0,0,0.12)",
+                background: activeCategoryId === cat.id ? "var(--hp-primary)" : "transparent",
+                color: activeCategoryId === cat.id ? "#fff" : "var(--hp-text-muted)",
                 fontSize: "13px", fontWeight: 600, cursor: "pointer",
                 transition: "all 0.2s", whiteSpace: "nowrap" as const,
               }}
             >
-              {cat}
+              {cat.name}
             </button>
           ))}
         </div>
       </section>
 
       {/* Featured Post */}
-      {featured && activeCategory === "Tất cả" && !searchTerm && (
+      {featured && featuredMeta && (
         <section style={{ padding: "64px 2rem 0", background: "var(--hp-bg-light)" }}>
           <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
             <p style={{ color: "var(--hp-primary)", fontWeight: 700, fontSize: "13px", letterSpacing: "0.5px", marginBottom: "20px" }}>
-              ⚡ BÀI VIẾT NỔI BẬT
+              ⚡ BÀI VIẾT MỚI NHẤT
             </p>
             <div style={{
               display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0",
@@ -175,33 +193,47 @@ export default function Blog() {
             }}
               className="featured-grid"
             >
-              {/* Visual */}
-              <div style={{
-                background: "linear-gradient(135deg, #0D1F15, #1A4530)",
-                display: "flex", alignItems: "center", justifyContent: "center",
-                fontSize: "120px", padding: "60px",
-              }}>
-                {featured.emoji}
-              </div>
+              {/* Visual (Thumbnail or fallback Emoji) */}
+              {featured.thumbnailUrl ? (
+                <div style={{ position: "relative", minHeight: "320px" }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={featured.thumbnailUrl}
+                    alt={featured.title}
+                    style={{ width: "100%", height: "100%", objectFit: "cover", position: "absolute", inset: 0 }}
+                  />
+                </div>
+              ) : (
+                <div style={{
+                  background: "linear-gradient(135deg, #0D1F15, #1A4530)",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  fontSize: "120px", padding: "60px",
+                }}>
+                  {featuredMeta.emoji}
+                </div>
+              )}
               {/* Content */}
               <div style={{ padding: "48px 40px", display: "flex", flexDirection: "column", justifyContent: "center" }}>
                 <div style={{ display: "flex", gap: "10px", marginBottom: "18px", flexWrap: "wrap" as const }}>
-                  <span style={{ background: `${featured.accent}18`, color: featured.accent, border: `1px solid ${featured.accent}35`, borderRadius: "var(--hp-radius-pill)", padding: "4px 12px", fontSize: "12px", fontWeight: 700 }}>{featured.category}</span>
-                  <span style={{ color: "var(--hp-text-muted)", fontSize: "13px", padding: "4px 0" }}>{featured.date} · {featured.readTime}</span>
+                  <span style={{ background: `${featuredMeta.accent}18`, color: featuredMeta.accent, border: `1px solid ${featuredMeta.accent}35`, borderRadius: "var(--hp-radius-pill)", padding: "4px 12px", fontSize: "12px", fontWeight: 700 }}>{featured.categoryName}</span>
+                  <span style={{ color: "var(--hp-text-muted)", fontSize: "13px", padding: "4px 0" }}>{formatDate(featured.createdAt)} · {getReadTime(featured.title, featured.summary)}</span>
                 </div>
                 <h2 style={{ fontFamily: "var(--font-heading)", fontSize: "clamp(1.4rem, 2.5vw, 2rem)", fontWeight: 800, color: "var(--hp-text-dark)", lineHeight: 1.28, marginBottom: "16px" }}>{featured.title}</h2>
-                <p style={{ color: "var(--hp-text-muted)", fontSize: "15px", lineHeight: 1.75, marginBottom: "28px" }}>{featured.desc}</p>
-                <button style={{
-                  display: "inline-flex", alignItems: "center", gap: "8px",
-                  background: "var(--hp-gradient)", border: "none", borderRadius: "var(--hp-radius-pill)",
-                  padding: "12px 28px", fontSize: "14px", fontWeight: 700, color: "#0A0A0A",
-                  cursor: "pointer", width: "fit-content", transition: "transform 0.2s",
-                }}
+                <p style={{ color: "var(--hp-text-muted)", fontSize: "15px", lineHeight: 1.75, marginBottom: "28px" }}>{featured.summary || "Xem chi tiết bài viết này để cập nhật thêm các kiến thức sức khỏe bổ ích từ HealthPath."}</p>
+                <Link
+                  href={`/blog/${featured.slug}`}
+                  style={{
+                    display: "inline-flex", alignItems: "center", gap: "8px",
+                    background: "var(--hp-gradient)", border: "none", borderRadius: "var(--hp-radius-pill)",
+                    padding: "12px 28px", fontSize: "14px", fontWeight: 700, color: "#0A0A0A",
+                    cursor: "pointer", width: "fit-content", transition: "transform 0.2s",
+                    textDecoration: "none",
+                  }}
                   onMouseEnter={(e) => e.currentTarget.style.transform = "translateY(-2px)"}
                   onMouseLeave={(e) => e.currentTarget.style.transform = "translateY(0)"}
                 >
                   Đọc bài viết →
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -211,54 +243,77 @@ export default function Blog() {
       {/* Posts Grid */}
       <section style={{ padding: "60px 2rem 96px", background: "var(--hp-bg-light)" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-          {regular.length === 0 && (
+          {isLoading ? (
+            <div style={{ textAlign: "center", padding: "80px 0", color: "var(--hp-text-muted)" }}>
+              <div className="hp-float" style={{ fontSize: "48px", marginBottom: "16px" }}>🟢</div>
+              <p style={{ fontSize: "17px", fontWeight: 500 }}>Đang tải bài viết từ hệ thống...</p>
+            </div>
+          ) : regular.length === 0 ? (
             <div style={{ textAlign: "center", padding: "60px 0", color: "var(--hp-text-muted)" }}>
               <div style={{ fontSize: "48px", marginBottom: "16px" }}>🔍</div>
               <p style={{ fontSize: "17px" }}>Không tìm thấy bài viết phù hợp.</p>
             </div>
+          ) : (
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(310px, 1fr))", gap: "28px" }}>
+              {regular.map((post) => {
+                const meta = getCategoryMeta(post.categoryName);
+                return (
+                  <Link href={`/blog/${post.slug}`} key={post.id} style={{ textDecoration: "none" }}>
+                    <article
+                      style={{
+                        background: "#fff", borderRadius: "var(--hp-radius-lg)",
+                        overflow: "hidden", boxShadow: "var(--hp-shadow-sm)",
+                        transition: "box-shadow 0.25s, transform 0.25s",
+                        cursor: "pointer", height: "100%", display: "flex", flexDirection: "column",
+                      }}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.boxShadow = "var(--hp-shadow-md)";
+                        e.currentTarget.style.transform = "translateY(-5px)";
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.boxShadow = "var(--hp-shadow-sm)";
+                        e.currentTarget.style.transform = "translateY(0)";
+                      }}
+                    >
+                      {/* Card visual */}
+                      {post.thumbnailUrl ? (
+                        <div style={{ height: "160px", overflow: "hidden", position: "relative" }}>
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={post.thumbnailUrl}
+                            alt={post.title}
+                            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                          />
+                        </div>
+                      ) : (
+                        <div style={{
+                          height: "160px", background: `linear-gradient(135deg, ${meta.accent}20, ${meta.accent}08)`,
+                          display: "flex", alignItems: "center", justifyContent: "center",
+                          fontSize: "64px", borderBottom: `2px solid ${meta.accent}15`,
+                        }}>
+                          {meta.emoji}
+                        </div>
+                      )}
+                      <div style={{ padding: "24px", display: "flex", flexDirection: "column", flex: 1 }}>
+                        <div style={{ display: "flex", gap: "10px", marginBottom: "14px", alignItems: "center" }}>
+                          <span style={{ background: `${meta.accent}18`, color: meta.accent, border: `1px solid ${meta.accent}35`, borderRadius: "var(--hp-radius-pill)", padding: "3px 10px", fontSize: "11px", fontWeight: 700 }}>{post.categoryName}</span>
+                          <span style={{ color: "var(--hp-text-muted)", fontSize: "12px" }}>{getReadTime(post.title, post.summary)}</span>
+                        </div>
+                        <h3 style={{ fontSize: "16px", fontWeight: 700, color: "var(--hp-text-dark)", lineHeight: 1.4, marginBottom: "10px" }}>{post.title}</h3>
+                        <p style={{ color: "var(--hp-text-muted)", fontSize: "14px", lineHeight: 1.65, marginBottom: "18px", flex: 1 }}>
+                          {post.summary || "Xem chi tiết bài viết này để cập nhật thêm các kiến thức sức khỏe bổ ích từ HealthPath."}
+                        </p>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: "auto" }}>
+                          <span style={{ color: "var(--hp-text-muted)", fontSize: "12px" }}>{formatDate(post.createdAt)}</span>
+                          <span style={{ color: meta.accent, fontSize: "13px", fontWeight: 700 }}>Đọc tiếp →</span>
+                        </div>
+                      </div>
+                    </article>
+                  </Link>
+                );
+              })}
+            </div>
           )}
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(310px, 1fr))", gap: "28px" }}>
-            {regular.map((post) => (
-              <article
-                key={post.id}
-                style={{
-                  background: "#fff", borderRadius: "var(--hp-radius-lg)",
-                  overflow: "hidden", boxShadow: "var(--hp-shadow-sm)",
-                  transition: "box-shadow 0.25s, transform 0.25s",
-                  cursor: "pointer",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.boxShadow = "var(--hp-shadow-md)";
-                  e.currentTarget.style.transform = "translateY(-5px)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.boxShadow = "var(--hp-shadow-sm)";
-                  e.currentTarget.style.transform = "translateY(0)";
-                }}
-              >
-                {/* Card visual */}
-                <div style={{
-                  height: "160px", background: `linear-gradient(135deg, ${post.accent}20, ${post.accent}08)`,
-                  display: "flex", alignItems: "center", justifyContent: "center",
-                  fontSize: "64px", borderBottom: `2px solid ${post.accent}15`,
-                }}>
-                  {post.emoji}
-                </div>
-                <div style={{ padding: "24px" }}>
-                  <div style={{ display: "flex", gap: "10px", marginBottom: "14px", alignItems: "center" }}>
-                    <span style={{ background: `${post.accent}18`, color: post.accent, border: `1px solid ${post.accent}35`, borderRadius: "var(--hp-radius-pill)", padding: "3px 10px", fontSize: "11px", fontWeight: 700 }}>{post.category}</span>
-                    <span style={{ color: "var(--hp-text-muted)", fontSize: "12px" }}>{post.readTime}</span>
-                  </div>
-                  <h3 style={{ fontSize: "16px", fontWeight: 700, color: "var(--hp-text-dark)", lineHeight: 1.4, marginBottom: "10px" }}>{post.title}</h3>
-                  <p style={{ color: "var(--hp-text-muted)", fontSize: "14px", lineHeight: 1.65, marginBottom: "18px" }}>{post.desc}</p>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                    <span style={{ color: "var(--hp-text-muted)", fontSize: "12px" }}>{post.date}</span>
-                    <span style={{ color: post.accent, fontSize: "13px", fontWeight: 700 }}>Đọc tiếp →</span>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
         </div>
       </section>
 

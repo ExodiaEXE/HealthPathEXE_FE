@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+
 const SOCIALS = [
   { label: "Facebook", icon: "f", href: "https://www.facebook.com/profile.php?id=61590243824278" },
   // { label: "YouTube", icon: "▶", href: "#" },
@@ -22,7 +24,6 @@ const COLS = [
     links: [
       { label: "Giới thiệu", href: "/about" },
       { label: "Blog", href: "/blog" },
-      // { label: "Tuyển dụng", href: "/#careers" },
       { label: "Liên hệ", href: "/support" },
     ],
   },
@@ -41,7 +42,7 @@ export default function Footer() {
   return (
     <footer style={{ background: "var(--hp-bg-dark)", color: "var(--hp-text-white)" }}>
       {/* CTA Banner */}
-      
+
 
       {/* Main Footer */}
       <div style={{ padding: "64px 2rem 40px", maxWidth: "1200px", margin: "0 auto" }}>
@@ -50,11 +51,13 @@ export default function Footer() {
           {/* Brand col */}
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "18px" }}>
-              <div style={{
-                width: "38px", height: "38px", borderRadius: "11px",
-                background: "var(--hp-gradient)", display: "flex", alignItems: "center",
-                justifyContent: "center", fontWeight: 900, color: "#0A0A0A", fontSize: "17px",
-              }}>H</div>
+              <Image
+                src="/image.png"
+                alt="HealthPath Logo"
+                width={38}
+                height={38}
+                style={{ borderRadius: "11px" }}
+              />
               <span style={{ fontFamily: "var(--font-heading)", fontWeight: 700, fontSize: "20px", color: "#fff" }}>
                 HealthPath
               </span>
