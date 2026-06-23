@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { GooglePlayIcon } from "@/components/icons";
 import Image from "next/image";
+import { APP_URL } from "@/lib/appUrl";
 
 const LINKS = [
   { label: "Trang chủ", href: "/" },
@@ -61,6 +62,7 @@ export default function Navbar() {
               style={{ borderRadius: "11px" }}
             />
             <span
+              className="hp-logo-text"
               style={{
                 fontFamily: "var(--font-heading)",
                 fontWeight: 700,
@@ -97,6 +99,7 @@ export default function Navbar() {
           {/* CTA */}
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
             <button
+              className="hp-download-btn"
               style={{
                 background: "var(--hp-gradient)",
                 border: "none",
@@ -109,9 +112,9 @@ export default function Navbar() {
                 whiteSpace: "nowrap",
               }}
             >
-              <Link href="https://play.google.com/store/apps/details?id=com.healthpath.app" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "8px", color: "inherit", textDecoration: "none" }}>
+              <Link href={APP_URL} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "8px", color: "inherit", textDecoration: "none" }}>
                 <GooglePlayIcon size={24} />
-                Tải ứng dụng
+                <span className="hp-download-text">Tải ứng dụng</span>
               </Link>
             </button>
 
@@ -190,6 +193,17 @@ export default function Navbar() {
           }
           .hp-hamburger {
             display: none;
+          }
+        }
+        @media (max-width: 767px) {
+          .hp-logo-text {
+            display: none !important;
+          }
+          .hp-download-text {
+            display: none !important;
+          }
+          .hp-download-btn {
+            padding: 8px 10px !important;
           }
         }
         @media (max-width: 480px) {

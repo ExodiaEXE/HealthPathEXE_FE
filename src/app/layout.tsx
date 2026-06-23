@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Playfair_Display } from "next/font/google";
+import { Plus_Jakarta_Sans, Playfair_Display, Archivo } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/section/Navbar";
 import Footer from "@/section/Footer";
@@ -17,6 +17,13 @@ const playfair = Playfair_Display({
   variable: "--font-heading",
   weight: ["400", "500", "600", "700", "800", "900"],
   style: ["normal", "italic"],
+  display: "swap",
+});
+
+const archivo = Archivo({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-archivo",
+  weight: ["400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 
@@ -62,7 +69,7 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
-      className={`${jakartaSans.variable} ${playfair.variable} w-full h-full antialiased overflow-x-hidden max-w-full`}
+      className={`${jakartaSans.variable} ${playfair.variable} ${archivo.variable} w-full h-full antialiased overflow-x-hidden max-w-full`}
     >
       <body className="min-h-full w-full flex flex-col bg-white overflow-x-hidden">
         <Navbar />

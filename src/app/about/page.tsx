@@ -1,6 +1,9 @@
 "use client";
 
+import { GooglePlayIcon } from "@/components/icons";
+import { APP_URL } from "@/lib/appUrl";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 const TEAM = [
   { name: "Nguyễn Minh Khoa", role: "CEO & Co-founder", emoji: "👨‍💼", desc: "10+ năm kinh nghiệm trong lĩnh vực công nghệ sức khỏe và AI." },
@@ -210,7 +213,7 @@ export default function About() {
       {/* Team */}
       <section style={{ padding: "96px 2rem", background: "var(--hp-bg-light)" }}>
         <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-          <div style={{ textAlign: "center", marginBottom: "60px" }}>
+          {/* <div style={{ textAlign: "center", marginBottom: "60px" }}>
             <h2 style={{
               fontFamily: "var(--font-heading)",
               fontSize: "clamp(1.8rem, 3.5vw, 2.6rem)", fontWeight: 800,
@@ -247,13 +250,14 @@ export default function About() {
                 <p style={{ color: "var(--hp-text-muted)", fontSize: "14px", lineHeight: 1.65 }}>{t.desc}</p>
               </div>
             ))}
-          </div>
+          </div> */}
         </div>
       </section>
 
       {/* CTA */}
       <section style={{
         background: "var(--hp-gradient-hero)", padding: "80px 2rem", textAlign: "center",
+        display: "flex", alignItems: "center", justifyContent: "center", flexDirection: "column",
       }}>
         <h2 style={{
           fontFamily: "var(--font-heading)",
@@ -264,6 +268,10 @@ export default function About() {
           Miễn phí · Không cần thẻ tín dụng · Cá nhân hóa ngay lập tức
         </p>
         <button style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          gap: "8px",
           background: "var(--hp-gradient)", border: "none", borderRadius: "var(--hp-radius-pill)",
           padding: "16px 42px", fontSize: "16px", fontWeight: 700,
           color: "var(--hp-text-dark)", cursor: "pointer",
@@ -272,7 +280,10 @@ export default function About() {
           onMouseEnter={(e) => e.currentTarget.style.transform = "scale(1.05)"}
           onMouseLeave={(e) => e.currentTarget.style.transform = "scale(1)"}
         >
-          Tải ứng dụng ngay →
+          <Link href={APP_URL} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "8px", color: "inherit", textDecoration: "none" }}>
+            <GooglePlayIcon size={24} />
+            <span >Tải ứng dụng →</span>
+          </Link>
         </button>
       </section>
     </main>

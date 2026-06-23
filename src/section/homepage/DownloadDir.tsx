@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { GooglePlayIcon } from "@/components/icons";
+import { APP_URL } from "@/lib/appUrl";
 
 export default function DownloadDir() {
     return (
@@ -33,7 +34,7 @@ export default function DownloadDir() {
                         color: "var(--hp-text-white)", fontWeight: 800, fontSize: "16px", cursor: "pointer",
                         display: "flex", alignItems: "center", justifyContent: "center",
                     }}>
-                        <Link href="https://play.google.com/store/apps/details?id=com.healthpath.app" target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "8px", color: "inherit", textDecoration: "none" }}>
+                        <Link href={APP_URL} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: "8px", color: "inherit", textDecoration: "none" }}>
                             <GooglePlayIcon size={24} />
                             Google Play
                         </Link>

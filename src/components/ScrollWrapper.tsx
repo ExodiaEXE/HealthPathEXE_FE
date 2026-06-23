@@ -30,7 +30,17 @@ export default function ScrollWrapper({ children }: { children: ReactNode }) {
       const main = wrapper.querySelector("main");
       if (!main) return false;
 
-      const sections = Array.from(main.children) as HTMLElement[];
+      const sections = (Array.from(main.children) as HTMLElement[]).filter((el) => {
+        const tagName = el.tagName.toLowerCase();
+        if (tagName === "style" || tagName === "script") return false;
+        if (el.classList.contains("scroll-ignore") || el.hasAttribute("data-scroll-ignore")) return false;
+        
+        // Exclude sticky elements so they retain their position: sticky styling
+        const computedStyle = window.getComputedStyle(el);
+        if (computedStyle.position === "sticky" || el.style.position === "sticky") return false;
+        
+        return true;
+      });
       if (!sections.length) return false;
 
       // Apply base styles

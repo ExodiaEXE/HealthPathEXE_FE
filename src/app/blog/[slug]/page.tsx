@@ -35,21 +35,21 @@ export async function generateMetadata({
 const getCategoryMeta = (categoryName: string) => {
   const name = categoryName.toLowerCase();
   if (name.includes("dinh dưỡng") || name.includes("ăn uống") || name.includes("nutrition")) {
-    return { emoji: "🥗", accent: "var(--hp-primary)" };
+    return { accent: "var(--hp-primary)" };
   }
   if (name.includes("luyện tập") || name.includes("thể thao") || name.includes("luyện") || name.includes("fitness")) {
-    return { emoji: "🏃", accent: "var(--hp-accent)" };
+    return { accent: "var(--hp-accent)" };
   }
   if (name.includes("tinh thần") || name.includes("stress") || name.includes("thiền") || name.includes("tâm lý")) {
-    return { emoji: "🧘", accent: "#8B5CF6" };
+    return { accent: "#8B5CF6" };
   }
   if (name.includes("giấc ngủ") || name.includes("ngủ") || name.includes("sleep")) {
-    return { emoji: "😴", accent: "#3B82F6" };
+    return { accent: "#3B82F6" };
   }
   if (name.includes("công nghệ") || name.includes("ai") || name.includes("tech")) {
-    return { emoji: "🤖", accent: "var(--hp-primary)" };
+    return { accent: "var(--hp-primary)" };
   }
-  return { emoji: "📝", accent: "var(--hp-primary)" };
+  return { accent: "var(--hp-primary)" };
 };
 
 // Reading time calculator helper
@@ -196,7 +196,7 @@ export default async function BlogDetailPage({
           </div>
 
           <h1 style={{
-            fontFamily: "var(--font-heading)",
+            fontFamily: "var(--font-archivo)",
             fontSize: "clamp(2rem, 4vw, 3rem)", fontWeight: 800,
             lineHeight: 1.2, color: "var(--hp-text-dark)", marginBottom: "20px"
           }}>
@@ -228,7 +228,6 @@ export default async function BlogDetailPage({
               display: "flex", alignItems: "center", justifyContent: "center",
               fontSize: "160px", padding: "80px 0"
             }}>
-              {meta.emoji}
             </div>
           )}
         </div>
